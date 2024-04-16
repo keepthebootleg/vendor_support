@@ -23,4 +23,8 @@
     <string name="custom_seekbar_default_value_to_set">Default value: <xliff:g id="v">%s</xliff:g>\nLong press to set</string>
     <string name="custom_seekbar_default_value_is_set">Default value is set</string>
 
+    <!-- Color picker -->
+    <string name="color_picker_hex_hint" translatable="false">#AARRGGBB</string>
+    <string name="color_picker_hex_apply">Apply hex color</string>
+
 </resources>
