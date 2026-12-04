@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.settings.halcyon.preference;
+package com.bootleggers.support.preferences;
 
 import android.app.Dialog;
 import android.content.Context;

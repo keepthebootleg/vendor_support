@@ -1,5 +1,5 @@
-/**
- * Copyright (C) 2014-2016 The CyanogenMod Project
+/*
+ * Copyright (C) 2016 The CyanogenMod Project
  * Copyright (C) 2018 The LineageOS Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,25 +14,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-package com.android.settings.halcyon.preference;
+package com.bootleggers.support.preferences;
 
 import android.content.Context;
-import android.provider.Settings;
 import android.util.AttributeSet;
 
-public class SecureSettingSwitchPreference extends SelfRemovingSwitchPreference {
+import android.provider.Settings;
 
-    public SecureSettingSwitchPreference(Context context, AttributeSet attrs, int defStyle) {
+
+public class SecureSettingListPreference extends SelfRemovingListPreference {
+
+    public SecureSettingListPreference(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
     }
 
-    public SecureSettingSwitchPreference(Context context, AttributeSet attrs) {
+    public SecureSettingListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
-    public SecureSettingSwitchPreference(Context context) {
-        super(context, null);
+    public int getIntValue(int defValue) {
+        return getValue() == null ? defValue : Integer.valueOf(getValue());
     }
 
     @Override
@@ -41,13 +42,13 @@ public class SecureSettingSwitchPreference extends SelfRemovingSwitchPreference 
     }
 
     @Override
-    protected void putBoolean(String key, boolean value) {
-        Settings.Secure.putInt(getContext().getContentResolver(), key, value ? 1 : 0);
+    protected void putString(String key, String value) {
+        Settings.Secure.putString(getContext().getContentResolver(), key, value);
     }
 
     @Override
-    protected boolean getBoolean(String key, boolean defaultValue) {
-        return Settings.Secure.getInt(getContext().getContentResolver(),
-                key, defaultValue ? 1 : 0) != 0;
+    protected String getString(String key, String defaultValue) {
+        String result = Settings.Secure.getString(getContext().getContentResolver(), key);
+        return result == null ? defaultValue : result;
     }
 }

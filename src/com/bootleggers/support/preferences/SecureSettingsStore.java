@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-package com.android.settings.halcyon.preference;
+package com.bootleggers.support.preferences;
 
 import android.content.ContentResolver;
 import android.preference.PreferenceDataStore;

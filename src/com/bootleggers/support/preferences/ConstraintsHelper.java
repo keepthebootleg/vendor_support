@@ -14,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.settings.halcyon.preference;
+package com.bootleggers.support.preferences;
 
 import android.content.Context;
 import android.content.Intent;
@@ -42,7 +42,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import com.android.settings.halcyon.R;
+import com.bootleggers.support.R;
 
 /**
  * Helpers for checking if a device supports various features.
